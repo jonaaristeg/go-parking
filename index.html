@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Index June Ona Aristegui</title>
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 40px; line-height: 1.6; color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #333; padding: 15px; text-align: left; vertical-align: top; }
+        th { background-color: #f2f2f2; font-weight: bold; }
+        .header-name { background-color: #333; color: white; font-size: 1.4em; text-align: center; padding: 20px; }
+        .tech-box { background: #f9f9f9; border-left: 4px solid #2ecc71; padding: 10px; margin-top: 10px; font-size: 0.9em; }
+        code { background-color: #e8e8e8; padding: 2px 5px; border-radius: 4px; font-family: 'Courier New', monospace; font-weight: bold; }
+        .link-btn { font-weight: bold; color: #0066cc; text-decoration: underline; }
+    </style>
+</head>
+<body>
+<a href='menu.html'>Link to the menu</a>
+
+    <br><br>
+
+    <!-- ── TABLE LUCÍA BERASATEGUI ── -->
+    <table>
+        <thead>
+            <tr>
+                <th colspan="3" class="header-name">Name and Surname: Lucía Berasategui</th>
+            </tr>
+            <tr>
+                <th style="width: 25%;">Main Functionality</th>
+                <th style="width: 10%;">Access</th>
+                <th style="width: 65%;">Detailed Description and Test Data</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td><b>Owner Home Page</b></td>
+                <td>
+                    <a href="OwnerHome?First_Name=Carlos&Id_User=1" class="link-btn">Owner Home</a>
+                </td>
+                <td>
+                    <b>System description:</b>
+                    This servlet displays the main home page for the parking owner. It provides a centralized interface where the owner can access the different management sections of the application.
+                    <br><br>
+
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Personalized welcome message:</b> The page receives the parameters <code>First_Name</code> and <code>Id_User</code> and displays a welcome message customized for the owner.</li>
+                        <li><b>Main navigation panel:</b> The interface shows four main options: <code>Profile</code>, <code>History</code>, <code>Statistics</code> and <code>Issues</code>.</li>
+                        <li><b>Quick access cards:</b> Each option is presented as a clickable card that redirects the owner to the corresponding section.</li>
+                        <li><b>Parameter preservation:</b> The system keeps the owner information in the URL when moving to the different sections, allowing the next servlets to load the correct data.</li>
+                        <li><b>Clear owner interface:</b> The page acts as the main entry point for the owner area, grouping all important functionalities in a single screen.</li>
+                    </ul>
+
+                    <b>Test data:</b>
+                    Access with <code>First_Name=Carlos</code> and <code>Id_User=1</code>.
+                    Example:
+                    <code>OwnerHome?First_Name=Carlos&amp;Id_User=1</code>
+
+                    <div class="tech-box">
+                        <i>Servlets involved:</i>
+                        <code>OwnerHome</code> (owner home page display)
+                        and <code>ConnectionUtils</code>(database connection management).
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Owner Profile Management</b></td>
+                <td>
+                    <a href="OwnerProfile?First_Name=Carlos&Id_User=1" class="link-btn">Profile</a>
+					<a href="OwnerProfileUpdateConfirmation?Id_User=1&First_Name=Carlos&oldPrice_Per_Hour=2.66&newPrice_Per_Hour=2.65" class="link-btn">Modification confirmed</a>
+			   </td>
+                <td>
+                    <b>System description:</b>
+                    This module allows the parking owner to view and manage the information related to their parking. The profile page displays the main parking data together with its associated fields, such as parking name, address, total places, EV places, accessible places, price per hour and contact phone.
+                    <br><br>
+
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Parking information display:</b> When the owner accesses the <code>Profile</code> section, the servlet retrieves the parking data from the database and shows all the corresponding information in a structured form.</li>
+                        <li><b>Edit mode activation:</b> By clicking the <code>Edit Info</code> button, the displayed fields become editable so the owner can modify the parking information directly from the same interface.</li>
+                        <li><b>Data update process:</b> After editing the desired fields, the owner can confirm the changes and the system sends the updated values to <code>OwnerProfileUpdate</code>, where the modification is processed.</li>
+                        <li><b>Modification confirmation page:</b> Once the update is completed, the system redirects the owner to <code>OwnerProfileUpdateConfirmation</code>, where the modified fields are displayed together with both the old and the new value.</li>
+                        <li><b>Clear feedback to the owner:</b> The confirmation page informs the user that the parking data has been updated successfully and summarizes the exact changes made.</li>
+                    </ul>
+
+                    <b>Test data:</b>
+                    Access with <code>First_Name=Carlos</code> and <code>Id_User=1</code>.
+                    Example:
+                    <code>OwnerProfile?First_Name=Carlos&amp;Id_User=1</code>
+
+                    <div class="tech-box">
+                        <i>Servlets and classes involved:</i>
+                        <code>OwnerProfile</code> (parking profile display),
+                        <code>OwnerProfileUpdate</code> (parking data update),
+                        <code>OwnerProfileUpdateConfirmation</code> (confirmation of the modified fields),
+                        <code>ParkingData</code> (parking data access)
+                        and <code>ConnectionUtils</code> (database connection management).
+                    </div>
+                </td>
+            </tr>
+			<tr>
+    <td><b>Owner Booking History</b></td>
+    <td>
+        <a href="OwnerHistory?First_Name=Carlos&Id_User=1" class="link-btn">History</a>
+    </td>
+    <td>
+        <b>System description:</b>
+        This servlet allows the parking owner to view the booking history registered in their parking. It displays the reservation records in a table and provides filtering options to analyze the information more easily.
+        <br><br>
+
+        <b>Main features:</b>
+        <ul>
+            <li><b>Booking history display:</b> The page shows the reservation records associated with the parking, including fields such as date, total time, vehicle and rating.</li>
+            <li><b>Date filter:</b> The owner can select a specific date to display only the bookings corresponding to that day.</li>
+            <li><b>Vehicle type filters:</b> The system allows filtering the records according to whether the vehicle is electric and whether it requires an accessible parking space.</li>
+            <li><b>Filtered results table:</b> After applying the selected criteria, the servlet displays only the records that match the chosen filters.</li>
+            <li><b>Simple navigation:</b> The page also includes a <code>Back</code> button to return to <code>OwnerHome</code>.</li>
+        </ul>
+
+        <b>Test data:</b>
+        Access with <code>First_Name=Carlos</code> and <code>Id_User=1</code>.
+        Example:
+        <code>HistoryOwner?First_Name=Carlos&amp;Id_User=1</code>
+        <br>
+        To test the filters, insert the date <code>02/01/2024</code> and then try these two combinations:
+        <code>EV=Yes</code> and <code>Accessible=Yes</code>;
+        <code>EV=No</code> and <code>Accessible=Yes</code>.
+
+        <div class="tech-box">
+            <i>Servlets and classes involved:</i>
+            <code>OwnerHistory</code> (owner booking history display),
+            <code>HistoryData</code> (history data access)
+            and <code>ConnectionUtils</code> (database connection management).
+        </div>
+    </td>
+</tr>
+<tr>
+    <td><b>Owner Statistics Dashboard</b></td>
+    <td>
+        <a href="OwnerStatistics?First_Name=Carlos&Id_User=1" class="link-btn">Statistics</a>
+    </td>
+    <td>
+        <b>System description:</b>
+        This servlet allows the parking owner to view statistical information about the activity of their parking. The page can display data for a specific month or provide a general overview including all months.
+        <br><br>
+
+        <b>Main features:</b>
+        <ul>
+            <li><b>Month filter:</b> The owner can select a specific month to display the corresponding statistics, or choose the general option to analyze the complete yearly information.</li>
+            <li><b>Vehicle distribution chart:</b> The page includes a pie chart that shows the distribution of bookings according to vehicle type: <code>EV + Accessible</code>, <code>Only EV</code>, <code>Only Accessible</code> and <code>Neither</code>.</li>
+            <li><b>Total bookings card:</b> A summary card displays the total number of bookings registered for the selected period.</li>
+            <li><b>Total revenue card:</b> Another card shows the total revenue generated by the parking during the selected period.</li>
+            <li><b>Peak hour card:</b> The dashboard also identifies the hour with the highest number of bookings, helping the owner detect the busiest time slot.</li>
+            <li><b>Total unresolved issues card:</b> An additional summary card displays the number of unresolved issues for the selected period.</li>
+            <li><b>Clear visual summary:</b> The combination of the chart and summary cards provides an immediate overview of the parking activity.</li>
+        </ul>
+
+        <b>Test data:</b>
+        Access with <code>First_Name=Carlos</code> and <code>Id_User=1</code>.
+        Example:
+        <code>OwnerStatistics?First_Name=Carlos&amp;Id_User=1</code>
+        <br>
+        To test the filter, try the general option <code>All Year</code> and then select a specific month from the dropdown menu.
+
+        <div class="tech-box">
+            <i>Servlets and classes involved:</i>
+            <code>OwnerStatistics</code> (owner statistics display),
+            <code>StatisticsData</code> (statistics data access)
+            and <code>ConnectionUtils</code> (database connection management).
+        </div>
+    </td>
+</tr>
+<tr>
+    <td><b>Owner Issues Management</b></td>
+    <td>
+        <a href="OwnerIssues?First_Name=Carlos&Id_User=1" class="link-btn">Issues</a>
+    </td>
+    <td>
+        <b>System description:</b>
+        This servlet allows the parking owner to view and manage the unresolved issues reported for their parking. The page displays the pending incidents in a table and provides options to sort and resolve them.
+        <br><br>
+
+        <b>Main features:</b>
+        <ul>
+            <li><b>Unresolved issues display:</b> The page shows all the parking incidents that are still pending, including subject, description and date.</li>
+            <li><b>Date sorting:</b> The owner can sort the issues from newest to oldest or change the date filter to reorganize the displayed records.</li>
+            <li><b>Issue selection:</b> Each row includes a checkbox that allows the owner to mark an issue as resolved.</li>
+            <li><b>Confirmation button:</b> After selecting an issue, the system displays a confirmation button so the owner can confirm the action.</li>
+            <li><b>Automatic row removal:</b> Once the issue is confirmed as resolved, the corresponding row is automatically removed from the table.</li>
+            <li><b>Back navigation:</b> The page also includes a <code>Back</code> button to return to <code>OwnerHome</code>.</li>
+        </ul>
+
+        <b>Test data:</b>
+        Access with <code>First_Name=Carlos</code> and <code>Id_User=1</code>.
+        Example:
+        <code>OwnerIssues?First_Name=Carlos&amp;Id_User=1</code>
+        <br>
+        To test this functionality, try changing the <code>Date</code> filter and then select one unresolved issue to mark it as resolved.
+
+        <div class="tech-box">
+            <i>Servlets and classes involved:</i>
+            <code>OwnerIssues</code> (unresolved issues display),
+            <code>IssueData</code> (issue data access)
+            and <code>ConnectionUtils</code> (database connection management).
+        </div>
+    </td>
+</tr>
+
+        </tbody>
+    </table>
+
+    <br><br>
+
+    <!-- ── TABLE JUNE ONA ARISTEGUI ── -->
+    <table>
+        <thead>
+            <tr>
+                <th colspan="3" class="header-name">Name and Surname: June Ona Aristegui</th>
+            </tr>
+            <tr>
+                <th style="width: 25%;">Main Functionality</th>
+                <th style="width: 10%;">Access</th>
+                <th style="width: 65%;">Detailed Description and Test Data</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td><b>Flexible Booking and Dynamic Map</b></td>
+                <td><a href="BookPage?Id_User=22&startDate=2026-05-21&startTime=08:00&duration=8" class="link-btn">Book</a></td>
+                <td>
+                    <b>System description:</b>
+                    This module allows the user to manage fully customized bookings. A <b>specific day</b>, <b>start time</b> and exact <b>duration</b> of the stay can be chosen.
+                    <br><br>
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Dynamic vehicle switching:</b> The user can alternate between their registered license plates. The system automatically filters spaces if the selected vehicle is electric or requires an accessible space.</li>
+                        <li><b>Color-coded interactive map:</b> Real-time visualization of the parking status using indicators:
+                            <code>Green</code> (Available), <code>Orange</code> (Low availability) and <code>Red</code> (Occupied/No spaces).</li>
+                    </ul>
+                    <b>Test data:</b> Id_User: <code>22</code> (Carmen) | Date: <code>21/02/2026</code> | Parking ID: <code>1</code>.
+                    <div class="tech-box">
+                        <i>Servlets involved:</i> <code>BookPage</code> (Map logic and duplicate validation), <code>ParkingDetails</code> (Price calculation) and <code>ConfirmBooking</code> (Transaction registration).
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Profile and Vehicle Fleet Management</b></td>
+                <td><a href="ClientProfile?Id_User=22" class="link-btn">Profile</a></td>
+                <td>
+                    <b>System description:</b>
+                    Centralized interface for managing client information. Allows editing contact details and managing the list of vehicles associated with the account.
+                    <br><br>
+                    <b>Technical flow:</b> When adding or editing a vehicle (license plate, engine type or accessibility), the system processes the request and redirects to a <b>Modification Confirmation</b> screen, ensuring the database has been updated correctly.
+                    <br>
+                    <b>Test data:</b> Direct access to user <code>22</code>'s profile.
+                    <div class="tech-box">
+                        <i>Servlets involved:</i> <code>ClientProfile</code> (View), <code>AddVehicleServlet</code> (Registration), <code>ClientProfileUpdate</code> (Persistence) and <code>ClientProfileUpdateConfirmation</code>.
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Ratings and Feedback System</b></td>
+                <td><a href="ParkingOpinions?Id_Parking=1" class="link-btn">Reviews</a></td>
+                <td>
+                    <b>System description:</b>
+                    Reputation module that retrieves and displays user feedback. Comments appear with the <b>exact date</b> the client's stay ended to ensure transparency.
+                    <br><br>
+                    <b>Advanced features:</b>
+                    <ul>
+                        <li><b>Sorting:</b> Allows reviews to be organized for easier reading.</li>
+                        <li><b>Rating calculation:</b> The system automatically calculates the average star rating for the parking using SQL aggregate functions.</li>
+                    </ul>
+                    <b>Test data:</b> Query on Parking ID <code>1</code>.
+                    <div class="tech-box">
+                        <i>Components:</i> <code>ParkingOpinions</code> and the support class <code>ReviewData</code>.
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Data Architecture (Back-end)</b></td>
+                <td>---</td>
+                <td>
+                    <b>Description:</b> Support classes responsible for the project infrastructure. They use the DAO pattern to manage SQL statements and the JDBC connection to the MySQL server efficiently.
+                    <div class="tech-box">
+                        <i>Classes:</i> <code>ClientData</code> (User logic), <code>ReviewData</code> (Review logic) and <code>ConnectionUtils</code> (Connection management).
+                    </div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <br><br>
+
+    <!-- ── TABLE INTZA OTAMENDI GOIKOETXEA ── -->
+<table>
+        <thead>
+            <tr>
+                <th colspan="3" class="header-name">Name and Surname: Intza Otamendi Goikoetxea</th>
+            </tr>
+            <tr>
+                <th style="width: 25%;">Main Functionality</th>
+                <th style="width: 10%;">Access</th>
+                <th style="width: 65%;">Detailed Description and Test Data</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td><b>New User Registration</b></td>
+                <td><a href="InsertSignUp" class="link-btn">Sign Up</a></td>
+                <td>
+                    <b>System description:</b>
+                    Registration form that allows creating a new user account on the platform. The process includes inserting the user and up to three associated vehicles in a single flow.
+                    <br><br>
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Dynamic vehicle selector:</b> The user can indicate how many vehicles they want to register (maximum 3). The additional vehicle forms appear and disappear dynamically via JavaScript without reloading the page.</li>
+                        <li><b>Vehicle data:</b> For each vehicle, the license plate, whether it is electric and whether it needs an accessible space are recorded, filtering available spaces in future bookings.</li>
+                        <li><b>Two-step insertion:</b> First the user is inserted into the <code>Users</code> table with role <code>Driver</code>. Then the automatically generated <code>Id_User</code> is retrieved with a <code>SELECT</code> query, and the vehicles are inserted into the <code>Vehicles</code> table linked to that ID.</li>
+                        <li><b>Empty plate check:</b> Vehicle slots 2 and 3 are only inserted if their license plate field is not empty, preventing blank records in the database.</li>
+                        <li><b>Success and error screen:</b> The servlet displays a personalized welcome screen with the user's name if registration is successful, or a detailed error message if a problem occurs (e.g. duplicate username or DNI).</li>
+                    </ul>
+                    <b>Test data:</b> Direct access without parameters — the servlet detects there is no <code>username</code> and displays the empty form. Fill in name, surname, username, password, DNI, email and at least one vehicle license plate.
+                    <div class="tech-box">
+                        <i>Servlets involved:</i> <code>InsertSignUp</code> (form rendering, user and vehicle DB insertion) → success screen or redirect to <code>login.html</code>.
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>User Login and Authentication</b></td>
+                <td><a href="login.html" class="link-btn">Login</a></td>
+                <td>
+                    <b>System description:</b>
+                    This servlet handles the authentication of all user types in the application. It receives the login form data, validates the credentials against the database and redirects each user to their corresponding home page depending on their role.
+                    <br><br>
+
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Three user roles supported:</b> The servlet handles three distinct login flows depending on the <code>userType</code> parameter: <code>owner</code>, <code>driver</code> and <code>administrator</code>.</li>
+                        <li><b>Owner authentication:</b> Validates username, password and parking code against the database using <code>OwnerData</code>. On success, redirects to <code>OwnerHome</code> with the owner's name and ID.</li>
+                        <li><b>Driver authentication:</b> Queries the <code>Users</code> table filtering by <code>User_Type = 'Driver'</code>. On success, redirects to <code>ClientHome</code> with the user's name and ID.</li>
+                        <li><b>Administrator authentication:</b> Validates username, password and an additional <code>Access_Code</code> against the <code>Users</code> table filtering by <code>User_Type = 'Administrator'</code>. On success, redirects to <code>AdminHome</code>.</li>
+                        <li><b>Error handling:</b> If credentials are incorrect for any user type, a JavaScript alert notifies the user and redirects them back to <code>login.html</code> automatically.</li>
+                        <li><b>URL parameter encoding:</b> User names are URL-encoded before being appended to the redirect URL to prevent encoding issues with special characters.</li>
+                    </ul>
+
+                    <b>Test data:</b>
+                    Access <code>login.html</code> and use the following credentials:
+                    <br>
+                    Owner: <code>userType=owner</code>, <code>username=carlos.sanchez90</code>, <code>password=1</code>, <code>parkingCode=CODE1</code>.
+                    <br>
+                    Driver: <code>userType=driver</code>, <code>username=david.gomez357</code>, <code>password=bOOk49AeT3</code>.
+                    <br>
+                    Administrator: <code>userType=administrator</code>, <code>username=josune_2</code>, <code>password=5847</code>, <code>adminCode=ADM01</code>.
+
+                    <div class="tech-box">
+                        <i>Servlets and classes involved:</i>
+                        <code>LoginServlet</code> (authentication logic and redirection),
+                        <code>OwnerData</code> (owner credential validation),
+                        <code>OwnerHome</code> (owner redirect target),
+                        <code>ClientHome</code> (driver redirect target),
+                        <code>AdminHome</code> (administrator redirect target)
+                        and <code>ConnectionUtils</code> (database connection management).
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Password Update</b></td>
+                <td><a href="UpdatePassword" class="link-btn">Password</a></td>
+                <td>
+                    <b>System description:</b>
+                    Form that allows any user to change their password by first verifying their identity through their username and current password.
+                    <br><br>
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Prior verification:</b> The system checks that the username and current password match those registered in the database before applying any changes. The SQL <code>UPDATE</code> filters by both <code>Username</code> and <code>Password</code>, so it only modifies the row if both are correct.</li>
+                        <li><b>Double confirmation:</b> The user must enter the new password twice. If they do not match, the form is shown again with a specific error message without losing context.</li>
+                        <li><b>Server-side validations:</b> Three distinct error cases are handled: empty new password, non-matching passwords and incorrect credentials. Each one displays its own message inline in the form.</li>
+                        <li><b>Rows updated check:</b> The servlet reads the number of rows affected by the <code>UPDATE</code>. If zero rows were updated, the credentials were wrong and an error is shown; if one row was updated, the change was successful.</li>
+                        <li><b>Redirect on success:</b> If the update is successful, the servlet automatically redirects to <code>login.html</code>.</li>
+                    </ul>
+                    <b>Test data:</b> Direct access without parameters — the servlet detects there is no <code>username</code> and displays the empty form. Enter a valid username and its current password, then set a new password.
+                    <div class="tech-box">
+                        <i>Servlets involved:</i> <code>UpdatePassword</code> (validation, DB update and form rendering) → redirects to <code>login.html</code> if the change is successful.
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Suggestions Box</b></td>
+                <td><a href="InsertSuggestion" class="link-btn">Suggestions</a></td>
+                <td>
+                    <b>System description:</b>
+                    Public form that allows anyone, whether a registered user or not, to send suggestions or comments to the company. The submitted data is stored directly in the database.
+                    <br><br>
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Open access:</b> No login required. The <i>Are you a user?</i> field allows distinguishing whether the sender already has an account in the system.</li>
+                        <li><b>Smart form detection:</b> The servlet checks whether the <code>firstName</code> parameter is present. If it is not, the empty form is rendered; if it is, the data is processed and inserted into the database.</li>
+                        <li><b>Field validation:</b> Mandatory fields (first name, last name, email and message) are marked as <code>required</code> in the form.</li>
+                        <li><b>Database insertion:</b> Once submitted, all fields are inserted into the <code>Suggestions</code> table using a <code>PreparedStatement</code> with six bound parameters: <code>First_Name</code>, <code>Last_Name</code>, <code>Email</code>, <code>Phone</code>, <code>Is_User</code> and <code>Message</code>.</li>
+                        <li><b>Redirect after submission:</b> Once the form is completed correctly, the system redirects to <code>suggestion_success.html</code> as a confirmation screen.</li>
+                    </ul>
+                    <b>Test data:</b> Direct access without parameters — the servlet detects there is no data and displays the empty form. Fill in: <code>firstName=Ana</code>, <code>lastName=García</code>, <code>email=ana@email.com</code>, <code>message=Great service!</code>, <code>isUser=yes</code>.
+                    <div class="tech-box">
+                        <i>Servlets involved:</i> <code>InsertSuggestion</code> (form rendering and DB insertion) → redirects to <code>suggestion_success.html</code>.
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Parking Space Selector</b></td>
+                <td><a href="SpaceSelector?Id_User=229&License_Plate=6311LCL&Id_Parking=2&startDate=2026-04-26&startTime=00:10&endTime=23:10&totalPrice=55.199999999999996" class="link-btn">Select Space</a></td>
+                <td>
+                    <b>System description:</b>
+                    Intermediate screen within the booking flow that allows the user to choose a specific space within the selected parking. It visually shows which spaces are available or occupied in the requested time slot, organized by floor.
+                    <br><br>
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Vehicle type filtering:</b> The system checks whether the vehicle is electric or needs an accessible space and displays only spaces of the corresponding type (<code>Standard</code>, <code>Electric</code>, <code>Accessible</code> or <code>Full</code>).</li>
+                        <li><b>Real-time availability:</b> For each space, the system checks whether there is any active booking overlapping with the requested time slot, displaying it in <code>green</code> (free) or <code>red</code> (occupied).</li>
+                        <li><b>Floor navigation:</b> Spaces are organized using tabs by floor. Switching tabs shows only the selected floor.</li>
+                        <li><b>Selection surcharge:</b> When choosing a specific space, a surcharge of <code>0.50 €</code> is automatically added to the total price before redirecting to <code>ParkingDetails</code>.</li>
+                    </ul>
+                    <b>Test data:</b> Id_User: <code>229</code> | License plate: <code>6311LCL</code> | Parking: <code>2</code> | Date: <code>2026-04-26</code> | Time: <code>00:10-23:10</code> | Base price: <code>55.199999999999996</code>.
+                    <div class="tech-box">
+                        <i>Servlets involved:</i> <code>SpaceSelector</code> (availability query and space map rendering) → redirects to <code>ParkingDetails</code> with the updated space and price.
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Booking Status Update</b></td>
+                <td><a href="UpdateBookingStatus" class="link-btn">Booking Status</a></td>
+                <td>
+                    <b>System description:</b>
+                    Administration panel that automatically marks as <code>Completed</code> all active bookings whose end time has already passed. Displays a summary of the current status of all bookings in the system.
+                    <br><br>
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Real-time summary:</b> Displays a table with the current count of bookings in <code>Active</code>, <code>Completed</code> and <code>Cancelled</code> status, queried live from the database.</li>
+                        <li><b>Pending update warning:</b> If there are active bookings whose <code>End_Time</code> has already passed, the system warns with a red message indicating exactly how many need to be updated.</li>
+                        <li><b>One-click bulk update:</b> The button triggers the servlet with <code>action=update</code>, which executes a single <code>UPDATE</code> statement that changes to <code>Completed</code> all <code>Active</code> bookings with <code>End_Time &lt; NOW()</code>.</li>
+                        <li><b>Immediate feedback:</b> After the update, the number of modified bookings is shown in green, or an orange notice is displayed if there were none to update.</li>
+                        <li><b>Back navigation:</b> The page includes a <code>Back</code> button that returns to <code>AdminHome</code> preserving the admin's name and ID in the URL.</li>
+                    </ul>
+                    <b>Test data:</b> Access with <code>First_Name</code> and <code>Id_User</code> parameters of an administrator. Click the update button to trigger the bulk status change.
+                    <div class="tech-box">
+                        <i>Servlets involved:</i> <code>UpdateBookingStatus</code> (summary query, bulk update logic and rendering) → returns to <code>AdminHome</code>.
+                    </div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+    <br><br>
+
+    <!-- ── TABLE ANE BRAKO ARTOLA ── -->
+    <table>
+        <thead>
+            <tr>
+                <th colspan="3" class="header-name">Name and Surname: Ane Brako Artola</th>
+            </tr>
+            <tr>
+                <th style="width: 25%;">Main Functionality</th>
+                <th style="width: 10%;">Access</th>
+                <th style="width: 65%;">Detailed Description and Test Data</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            <tr>
+                <td><b>Active Bookings Management</b></td>
+                <td>
+                    <a href="ActiveBookings?First_Name=Laura&Id_User=248" class="link-btn">Active Bookings</a>
+                </td>
+                <td>
+                    <b>System description:</b>
+                    This servlet displays all the <b>active bookings</b> associated with a specific user. It retrieves the booking data from the database and shows it in a clear interface where the client can review all the relevant booking details.
+                    <br><br>
+
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>User booking query:</b> The servlet receives the parameters <code>Id_User</code> and <code>First_Name</code> and uses them to retrieve the user's active bookings from the database.</li>
+                        <li><b>Detailed booking display:</b> For each booking, the system shows the booking ID, parking name, space number, vehicle license plate, start and end time, payment method, total price and current status.</li>
+                        <li><b>Update or Cancel option:</b> Each active booking includes an <code>Update</code> button that redirects the user to <code>UpdateBookingForm</code> with the corresponding booking and user data.</li>
+                        <li><b>Empty state handling:</b> If the user has no active bookings, the servlet displays the message <i>You have no active bookings.</i></li>
+                        <li><b>Navigation back:</b> At the bottom of the page, a <code>BACK</code> button redirects the user to <code>ClientHome</code> while preserving the user parameters.</li>
+                    </ul>
+
+                    <b>Test data:</b>
+                    Access with <code>First_Name=Laura</code> and <code>Id_User=248</code>.
+                    Example:
+                    <code>ActiveBookings?First_Name=Laura&amp;Id_User=248</code>
+
+                    <div class="tech-box">
+                        <i>Servlets and classes involved:</i>
+                        <code>ActiveBookings</code> (retrieves and displays the active bookings),
+                        <code>ActiveBookingData</code> (data access and booking query),
+                        <code>UpdateBookingForm</code> (booking modification form),
+                        <code>CancelBooking</code> (booking cancellation),
+                        and <code>ConnectionUtils</code> (database connection management).
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Booking Update and Cancellation</b></td>
+                <td>
+                    <a href="UpdateBookingForm?Id_Booking=38621&Id_User=248&First_Name=Laura" class="link-btn">Update / Cancel</a>
+                </td>
+                <td>
+                    <b>System description:</b>
+                    This module allows the user to both <b>modify</b> and <b>cancel</b> an existing booking directly from the active bookings interface. It ensures data consistency by validating availability and preserving booking history.
+                    <br><br>
+
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Booking update:</b> The user can modify the start and end date/time of an active booking through <code>UpdateBookingForm</code>.</li>
+                        <li><b>Status validation:</b> Updates and cancellations are only allowed if the booking is in <code>Active</code> status.</li>
+                        <li><b>Conflict detection:</b> Before updating, the system checks that the selected parking space is not already occupied during the new time interval.</li>
+                        <li><b>Duration and price recalculation:</b> The system calculates the new booking duration and automatically updates the <code>Total_Price</code> using the parking's hourly rate.</li>
+                        <li><b>Database update:</b> If validation passes, <code>Start_Time</code>, <code>End_Time</code> and <code>Total_Price</code> are updated in the database.</li>
+                        <li><b>Booking cancellation:</b> The user can cancel a booking, which updates its status to <code>Cancelled</code> instead of deleting it, preserving historical data.</li>
+                        <li><b>Automatic redirect:</b> After either action, the user is redirected back to <code>ActiveBookings</code> to view the updated list.</li>
+                    </ul>
+
+                    <b>Test data:</b>
+                    Example access:
+                    <code>UpdateBookingForm?Id_Booking=38621&amp;Id_User=248&amp;First_Name=Laura</code>
+                    <br>
+                    Update example:
+                    <code>startDate=2026-12-06</code>,
+                    <code>startTime=09:08</code>,
+                    <code>endDate=2026-12-06</code>,
+                    <code>endTime=13:08</code>.
+                    <br>
+                    Cancel action triggered from Active Bookings with:
+                    <code>Id_Booking=38621</code>.
+
+                    <div class="tech-box">
+                        <i>Servlets and classes involved:</i>
+                        <code>UpdateBookingForm</code> (form),
+                        <code>UpdateBooking</code> (validation, conflict checking and update),
+                        <code>CancelBooking</code> (status change to cancelled),
+                        <code>ActiveBookings</code> (final display),
+                        and <code>ConnectionUtils</code> (database connection).
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Completed Bookings History and Ratings</b></td>
+                <td>
+                    <a href="HistoryClient?First_Name=Laura&Id_User=248" class="link-btn">History</a>
+                </td>
+                <td>
+                    <b>System description:</b>
+                    This servlet displays the user's <b>completed booking history</b> in a table format. It retrieves all bookings with status <code>Completed</code>, shows their main information and also manages the rating system for each past booking.
+                    <br><br>
+
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Completed bookings query:</b> The servlet receives <code>First_Name</code> and <code>Id_User</code> and retrieves from the database all bookings belonging to that user whose status is <code>Completed</code>, ordered by <code>End_Time</code> in descending order.</li>
+                        <li><b>History table display:</b> Each row shows the parking name, start time, end time, total price and rating associated with the booking.</li>
+                        <li><b>Rating system:</b>
+                            <ul>
+                                <li>If a booking already has a valid rating (<code>1–5</code>), it is displayed as <code>X/5</code>.</li>
+                                <li><b>If the rating is not completed in the database</b> (null, empty or <code>0</code>), the system shows a <code>Rate</code> button.</li>
+                                <li>This button redirects the user to the <code>RateBooking</code> page, where they can submit their rating for that specific booking.</li>
+                            </ul>
+                        </li>
+                        <li><b>Rate button generation:</b> If the booking has no rating, an empty rating or a value of <code>0</code>, the servlet automatically displays a <code>Rate</code> button that redirects the user to <code>RateBooking</code> for that specific booking.</li>
+                        <li><b>Safe output rendering:</b> Text values are escaped with <code>escapeHtml()</code> before being printed, avoiding HTML rendering issues.</li>
+                        <li><b>Additional navigation:</b> At the bottom of the page, the user can return to <code>ClientHome</code> or access <code>MyStatisticsClient</code>.</li>
+                        <li><b>Empty state handling:</b> If the user has no completed bookings, the message <i>No completed bookings found.</i> is displayed.</li>
+                    </ul>
+
+                    <b>Test data:</b>
+                    Example access:
+                    <code>HistoryClient?First_Name=Laura&amp;Id_User=248</code>
+
+                    <div class="tech-box">
+                        <i>Servlets and classes involved:</i>
+                        <code>HistoryClient</code> (completed bookings history display),
+                        <code>RateBooking</code> (rating form access when a booking has not yet been rated),
+                        <code>MyStatisticsClient</code> (statistics access),
+                        <code>ClientHome</code> (return navigation),
+                        and <code>ConnectionUtils</code> (database connection management).
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Booking Rating Interface</b></td>
+                <td>
+                    <a href="RateBooking?Id_Booking=38621&Id_User=248&First_Name=Laura" class="link-btn">Rate</a>
+                </td>
+                <td>
+                    <b>System description:</b>
+                    This servlet displays a form that allows the user to <b>rate a completed booking</b> and optionally leave a comment.
+                    <br><br>
+
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Rating selection:</b> The user can choose a score from <code>1 to 5 stars</code> using an interactive star system.</li>
+                        <li><b>Comments field:</b> A text area allows the user to write additional feedback.</li>
+                        <li><b>Data persistence:</b> The form sends the rating and comments to <code>SaveRating</code> for storage in the database.</li>
+                        <li><b>Navigation:</b> The user can save the rating or cancel and return to <code>HistoryClient</code>.</li>
+                    </ul>
+
+                    <b>Test data:</b>
+                    <code>RateBooking?Id_Booking=38621&amp;Id_User=248&amp;First_Name=Laura</code>
+
+                    <div class="tech-box">
+                        <i>Servlets involved:</i>
+                        <code>RateBooking</code> (form display) → <code>SaveRating</code> (stores rating) → <code>HistoryClient</code>.
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Client Statistics Dashboard</b></td>
+                <td>
+                    <a href="MyStatisticsClient?First_Name=Laura&Id_User=248" class="link-btn">My Statistics</a>
+                </td>
+                <td>
+                    <b>System description:</b>
+                    This servlet shows a <b>statistics dashboard</b> based on the user's completed bookings. It summarizes how many reservations the client has made in each parking and how much money has been spent.
+                    <br><br>
+
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Completed bookings analysis:</b> The servlet retrieves all bookings with status <code>Completed</code> for the selected user.</li>
+                        <li><b>Bar chart by parking:</b> It groups the reservations by parking and displays them in a visual bar chart.</li>
+                        <li><b>Overall summary:</b> The page shows the total number of bookings and the total amount spent by the client.</li>
+                        <li><b>Interactive filtering:</b> When the user clicks on a parking bar, the information in the summary cards is <b>filtered</b> and only the statistics for that parking are shown.</li>
+                        <li><b>Reset filter:</b> If the user clicks the same bar again, the filter is removed and the overall statistics are displayed again.</li>
+                        <li><b>Dynamic data display:</b> The filtering is handled with JavaScript, updating the cards instantly without reloading the page.</li>
+                    </ul>
+
+                    <b>Test data:</b>
+                    <code>MyStatisticsClient?First_Name=Laura&amp;Id_User=248</code>
+
+                    <div class="tech-box">
+                        <i>Servlets and classes involved:</i>
+                        <code>MyStatisticsClient</code> (statistics generation and display),
+                        <code>HistoryClient</code> (back navigation),
+                        <code>ClientHome</code> (home navigation),
+                        and <code>ConnectionUtils</code> (database connection management).
+                    </div>
+                </td>
+            </tr>
+
+            <tr>
+                <td><b>Issue Reporting System</b></td>
+                <td>
+                    <a href="Issues?First_Name=Laura&Id_User=248" class="link-btn">Report Issue</a>
+                </td>
+                <td>
+                    <b>System description:</b>
+                    This servlet provides a form that allows the user to <b>report an issue</b> related to a parking facility.
+                    <br><br>
+
+                    <b>Main features:</b>
+                    <ul>
+                        <li><b>Parking selection:</b> The servlet dynamically loads all available parkings from the database and displays them in a dropdown list.</li>
+                        <li><b>Predefined subjects:</b> The user can choose a predefined issue type such as payment errors, access problems or security concerns.</li>
+                        <li><b>Custom description:</b> A text area allows the user to describe the issue in detail.</li>
+                        <li><b>Navigation:</b> The user can submit the issue or return to <code>ClientHome</code>.</li>
+                    </ul>
+
+                    <b>Test data:</b>
+                    <code>Issues?First_Name=Laura&amp;Id_User=248</code>
+
+                    <div class="tech-box">
+                        <i>Servlets and classes involved:</i>
+                        <code>Issues</code> (form display),
+                        <code>SubmitIssue</code> (stores the issue),
+                        <code>ClientHome</code> (navigation),
+                        and <code>ConnectionUtils</code> (database connection).
+                    </div>
+                </td>
+            </tr>
+
+        </tbody>
+    </table>
+
+</body>
+</html>
